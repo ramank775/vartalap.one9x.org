@@ -41,7 +41,7 @@
   <main id="main" class="doc">
     <div class="wrap narrow">
       <h1>Privacy policy</h1>
-      <p class="meta">Last updated 1 December 2026. This policy covers Vartalap 3.0 for Android and the Vartalap server it connects to. Using Vartalap is also governed by our <a href="terms.html">Terms of use</a>.</p>
+      <p class="meta">Last updated 5 December 2026. This policy covers Vartalap 3.0 for Android and the Vartalap server it connects to. Using Vartalap is also governed by our <a href="terms.html">Terms of use</a>.</p>
 
       <div class="summary">
         <h2 id="short-version" style="margin-top:0">The short version</h2>
@@ -122,7 +122,7 @@
 
       <h2 id="contacts">Finding people</h2>
       <ul>
-        <li><strong>Contacts (optional).</strong> If you allow it, the app reads the phone numbers in your address book, turns each into a SHA-256 hash and asks the server which ones belong to Vartalap users. The server compares them with its accounts and does not store them. Lookups are rate limited. Names in your address book never leave your phone. Phone numbers are easy to guess, so treat this as sending your contacts' numbers to the server for the lookup, not as a secret.</li>
+        <li><strong>Contacts (optional).</strong> If you allow it, the app reads the phone numbers in your address book, turns each into a SHA-256 hash and asks the server which ones belong to Vartalap users. The server compares them with its accounts. For a number that has no account you may find, it keeps a keyed hash of that number (an HMAC made with a secret key that stays on the server) tied to your account for 30 days, so that when that person joins Vartalap, or lets you find them, the app can show them in your contacts at once. Looking up the same number again restarts the 30 days. Lookups are rate limited. Names in your address book never leave your phone. Phone numbers are easy to guess, so treat this as sending your contacts' numbers to the server for the lookup, not as a secret.</li>
         <li><strong>Who can find me by my number.</strong> In your settings you choose <strong>Everyone</strong> (the default), <strong>Only people I choose</strong> or <strong>Nobody</strong>. If you choose people, the server stores their numbers only as slow hashes tied to your account, never as numbers. The setting governs new lookups.</li>
         <li><strong>@username.</strong> Any Vartalap user can find you by your exact @username. If you set a 4-digit username key in your profile, people also need that key. The server stores the key only in hashed form.</li>
         <li><strong>QR code.</strong> Your profile QR code holds your @username, and your username key if this phone knows it. Only show it to people you want to find you.</li>
@@ -175,6 +175,8 @@
       <p>Signing in needs an Indian mobile number (+91). The server asks <strong>Message Central</strong>, through its <strong>VerifyNow</strong> service, to text a 6-digit code to your number. Message Central makes the code, sends it from its own sender name and later checks the code you type, so it receives your phone number each time a code is sent or checked. Message Central and the mobile networks see your number and the text.</p>
       <p>The request looks the same whether or not the number already has an account, so it doesn't reveal that. Our server never holds the code: it keeps only Message Central's reference for that sign-in, and deletes it about 10 minutes later. “Resend” texts a new code, and the old one stops working.</p>
 
+      <p><strong>Checking it's a real phone.</strong> To stop sign-in codes and accounts being abused by scripts, the app asks your phone's secure hardware for proof that the request comes from the real Vartalap app on a real phone (Android key attestation): when it asks for a code, and while you're signed in. The proof is a certificate chain made by the phone itself. The server checks it against Google's public root keys and Google's list of withdrawn keys, which it downloads; nothing about you or your phone is sent to Google for this. With your sign-in session, the server keeps whether the check passed, the phone's hardware security level, whether its software started verified, the public half of a key that never leaves your phone's hardware, and when. The app signs a short-lived token with that key and sends it with its requests. No IMEI, serial number or other hardware ID is read, and Google Play services aren't involved.</p>
+
       <h2 id="crash">Crash and connection reports, tester logs</h2>
       <p>The app catches crashes and errors and keeps them on your phone. After a crash, or straight away when the app runs into a problem while it's open, it asks whether to send a report; you can tick <strong>Don't show this again</strong>. If you tap <strong>Send</strong>, your email app opens with the report ready, addressed to reports-vartalap@one9x.org, so you can read it before sending. It contains the app build, Android version, phone model, time and the error's stack trace. It has no messages, numbers or contacts. Nothing is sent unless you tap send in your email app.</p>
       <p>When the app can't connect to the server, a banner says why, and <strong>Details</strong> has a <strong>Report</strong> button. It opens your email app with a message ready, addressed to reports-vartalap@one9x.org. It contains the app build, Android version, phone model, the network error text and how long the app has been failing to connect, plus a question about where you were and whether you were on Wi-Fi or mobile data, which you can answer or leave out. It has no messages, numbers or contacts. As with crash reports, nothing is sent unless you send the email.</p>
@@ -223,12 +225,14 @@
           <tr><td>Timeline posts and their photos</td><td>24 hours, then deleted automatically. Deleted sooner if you delete the post.</td></tr>
           <tr><td>Album photos</td><td>90 days from when the album was created, then the album and its photos are deleted.</td></tr>
           <tr><td>Live location updates</td><td>Delivered for 15 minutes, deleted within the hour.</td></tr>
+          <tr><td>Numbers you looked up that had no account you may find (keyed hashes)</td><td>30 days from your last lookup of each, or until that person joins or lets you find them, then deleted. Erased at once when you delete your account.</td></tr>
           <tr><td>Invites, connections and blocks</td><td>While your account exists. Removed when you delete it.</td></tr>
           <tr><td>Reports</td><td>90 days, even after you delete your account.</td></tr>
           <tr><td>Last seen</td><td>While your account exists.</td></tr>
           <tr><td>Crash and connection reports, tester logs</td><td>We receive them only by email, if you send one. Crash reports are stored on your phone until you send or dismiss them; a tester log until you turn tester mode off.</td></tr>
           <tr><td>Your account: keyed hash of your phone number, @username, name, About, hashed username key</td><td>While your account exists. When you delete it, everything except your user ID and @username is erased at once (reports are the one other thing kept, for 90 days); see <a href="delete-account.html">Delete your account</a>.</td></tr>
           <tr><td>Sign-in requests (the keyed hash of your number, an ID for your phone and Message Central's reference for the code)</td><td>About 10 minutes. The code itself is made and checked by Message Central.</td></tr>
+          <tr><td>The real-phone check (pass or not, security level, verified start, a public key, when)</td><td>Kept with your sign-in session, and gone when it ends: when you log out, sign in on another phone or delete your account.</td></tr>
           <tr><td>Sign-in sessions (which phone is signed in, and when)</td><td>A session stops working when you log out, sign in on another phone or delete your account. The record of an ended session holds only a random ID for the phone and the times.</td></tr>
           <tr><td>Public encryption keys</td><td>Until you sign in on another phone or delete your account.</td></tr>
           <tr><td>Push address for your phone</td><td>Until you log out, sign in on another phone or delete your account.</td></tr>
