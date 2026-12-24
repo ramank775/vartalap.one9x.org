@@ -41,14 +41,14 @@
   <main id="main" class="doc">
     <div class="wrap narrow">
       <h1>Privacy policy</h1>
-      <p class="meta">Last updated 5 December 2026. This policy covers Vartalap 3.0 for Android and the Vartalap server it connects to. Using Vartalap is also governed by our <a href="terms.html">Terms of use</a>.</p>
+      <p class="meta">Last updated 24 December 2026. This policy covers Vartalap 3.0 for Android and the Vartalap server it connects to. Using Vartalap is also governed by our <a href="terms.html">Terms of use</a>.</p>
 
       <div class="summary">
         <h2 id="short-version" style="margin-top:0">The short version</h2>
         <ul>
           <li>Your chat messages, photos, files, voice notes, reactions, receipts and typing indicators are end-to-end encrypted. We can't read them. Timeline posts and album photos are not; see below.</li>
           <li>The server still sees your public profile, who is connected to whom, who talks to whom and when, who is in which group, and the size of the files you send. It keeps your phone number only as a keyed hash.</li>
-          <li>Your chat history lives on your phone. The server keeps encrypted messages for up to 30 days so they can be delivered, and encrypted files for 30 days after they were last sent. A new phone starts without history.</li>
+          <li>Your chat history lives on your phone. The server keeps encrypted messages for up to 30 days so they can be delivered, and encrypted files for 30 days after they were last sent. A new phone starts without history, unless you restore a chat backup. A backup is a file you keep yourself, locked with your password, and it never comes to our server.</li>
           <li>Sign-in codes are sent by SMS and checked by Message Central's VerifyNow service, for Indian (+91) numbers only. Encrypted files are stored in Cloudflare R2. Notifications go through the push app you choose, or Google if you choose it.</li>
           <li>After a crash, or when the app can't connect, you can email us a report, and if you turn on tester mode, a detailed log. Nothing is sent unless you tap send in your email app. There are no ads, no analytics and no trackers.</li>
         </ul>
@@ -61,6 +61,7 @@
           <li><a href="#encrypted">What is end-to-end encrypted</a></li>
           <li><a href="#server-sees">What the server can see</a></li>
           <li><a href="#phone">Your chats stay on your phone</a></li>
+          <li><a href="#backup">Chat backup</a></li>
           <li><a href="#contacts">Finding people</a></li>
           <li><a href="#invites">Invites, blocking and reports</a></li>
           <li><a href="#presence">Last seen and online</a></li>
@@ -94,7 +95,7 @@
         <li>reactions, delivery and read receipts, and typing indicators.</li>
       </ul>
       <p>Timed messages delete themselves from both phones after the time the sender chose, and the server stops delivering its copy at the same time and deletes it within the hour. Secure messages are sealed again with your phone's screen lock or a password the sender sets, and are not shown in notifications. If you edit a message, the earlier versions are kept on the phones in the chat. Delete for everyone works within 5 minutes of sending.</p>
-      <p>Group messages are encrypted once with a group key that each member's phone receives over an encrypted one-to-one channel. Your private keys and the keys to your files never leave your phone; the server only holds public keys, which other phones need to start an encrypted chat with you.</p>
+      <p>Group messages are encrypted once with a group key that each member's phone receives over an encrypted one-to-one channel. Your private keys never leave your phone. The keys to your files leave it only inside your encrypted messages, and in your <a href="#backup">chat backup</a> if you make one. The server only holds public keys, which other phones need to start an encrypted chat with you.</p>
       <p>You can check that nobody sits in the middle: in a one-to-one chat, tap the person's name, then <strong>Encryption</strong>, and compare the 60-digit security code with theirs. If their code changes, for example after a reinstall, a notice appears in your chats with them.</p>
 
       <h2 id="server-sees">What the server can see</h2>
@@ -115,14 +116,26 @@
       <h2 id="phone">Your chats stay on your phone</h2>
       <p>Your chats, messages and media are stored on your phone. The server isn't a chat archive: it keeps each encrypted message for up to 30 days, so your phone can collect it even if it was off, and then deletes it automatically.</p>
       <ul>
-        <li><strong>A new phone, or a reinstall, starts without history.</strong> This release has no chat backup and no transfer from an old phone. When you sign in, your account, @username and groups come back, but older messages don't.</li>
+        <li><strong>A new phone, or a reinstall, starts without history</strong>, unless you restore a <a href="#backup">chat backup</a>. When you sign in, your account, @username and groups come back either way.</li>
         <li>An account works on one phone at a time. Signing in on a new phone signs the old one out.</li>
         <li><strong>Log out</strong> keeps your chats on the phone, and they come back when you sign in again with the same number. <strong>Delete account</strong> erases them.</li>
       </ul>
 
+      <h2 id="backup">Chat backup</h2>
+      <p>Chat backup (version 3.3 and later) is off unless you turn it on in <strong>Settings › Chats › Chat backup</strong>. The app then writes your chats to one file in a place you pick: on your phone, or in a cloud app such as Google Drive or Nextcloud. The file never comes to our server.</p>
+      <ul>
+        <li><strong>What's in it:</strong> your chats, with their messages, reactions and earlier versions of edited messages, secure messages, and chats you imported from WhatsApp; the people in them, with the names your address book gives them; and your labels. Photos, videos, voice notes and files are in it only if you include them; without them it still holds their small previews and the keys that open them.</li>
+        <li><strong>What's left out:</strong> your private encryption keys, timed messages, messages not sent yet, timeline posts and album photos.</li>
+        <li><strong>It's locked with your password.</strong> The file is encrypted on your phone (AES-256) with a key made from a password you choose. The password is never sent to us or stored. The app keeps the key made from it in your phone's secure storage, so it can go on backing up. We can't open a backup or reset its password: if you forget it, nobody can open the file. Anyone who has both the file and the password can read it, so choose a password that is hard to guess.</li>
+        <li><strong>What the cloud app sees:</strong> the encrypted file, its name (which has the date you turned backup on), its size and when it changes. That app's own privacy policy covers how it keeps the file.</li>
+        <li><strong>When it's made:</strong> while you use Vartalap, every day, week or month as you choose, or only when you tap <strong>Back up now</strong>. Each backup replaces the one before. A message you delete stays in the file until the next backup, and a cloud app may keep older versions of the file for some time.</li>
+        <li><strong>Restoring</strong> needs the file, its password and the same Vartalap account.</li>
+        <li><strong>The file is yours to delete.</strong> Turning backup off, logging out or deleting your account leaves it where it is.</li>
+      </ul>
+
       <h2 id="contacts">Finding people</h2>
       <ul>
-        <li><strong>Contacts (optional).</strong> If you allow it, the app reads the phone numbers in your address book, turns each into a SHA-256 hash and asks the server which ones belong to Vartalap users. The server compares them with its accounts. For a number that has no account you may find, it keeps a keyed hash of that number (an HMAC made with a secret key that stays on the server) tied to your account for 30 days, so that when that person joins Vartalap, or lets you find them, the app can show them in your contacts at once. Looking up the same number again restarts the 30 days. Lookups are rate limited. Names in your address book never leave your phone. Phone numbers are easy to guess, so treat this as sending your contacts' numbers to the server for the lookup, not as a secret.</li>
+        <li><strong>Contacts (optional).</strong> If you allow it, the app reads the phone numbers in your address book, turns each into a SHA-256 hash and asks the server which ones belong to Vartalap users. The server compares them with its accounts. For a number that has no account you may find, it keeps a keyed hash of that number (an HMAC made with a secret key that stays on the server) tied to your account for 30 days, so that when that person joins Vartalap, or lets you find them, the app can show them in your contacts at once. Looking up the same number again restarts the 30 days. Lookups are rate limited. Names in your address book are never sent to us; they leave your phone only in your <a href="#backup">chat backup</a>, if you make one. Phone numbers are easy to guess, so treat this as sending your contacts' numbers to the server for the lookup, not as a secret.</li>
         <li><strong>Who can find me by my number.</strong> In your settings you choose <strong>Everyone</strong> (the default), <strong>Only people I choose</strong> or <strong>Nobody</strong>. If you choose people, the server stores their numbers only as slow hashes tied to your account, never as numbers. The setting governs new lookups.</li>
         <li><strong>@username.</strong> Any Vartalap user can find you by your exact @username. If you set a 4-digit username key in your profile, people also need that key. The server stores the key only in hashed form.</li>
         <li><strong>QR code.</strong> Your profile QR code holds your @username, and your username key if this phone knows it. Only show it to people you want to find you.</li>
@@ -149,9 +162,9 @@
       <h2 id="timeline">Timeline and albums</h2>
       <p>Two features are not part of the end-to-end encrypted chat. The server can read what you put in them.</p>
       <ul>
-        <li><strong>Timeline.</strong> Your posts, text and photos, are stored on the server <strong>without end-to-end encryption</strong>, together with their audience as a list of accounts. The names of your labels never leave your phone. Only the people in the audience can see a post. Only you see the reactions. Posts and their photos are deleted 24 hours after you post them.</li>
+        <li><strong>Timeline.</strong> Your posts, text and photos, are stored on the server <strong>without end-to-end encryption</strong>, together with their audience as a list of accounts. The names of your labels are never sent to the server. Only the people in the audience can see a post. Only you see the reactions. Posts and their photos are deleted 24 hours after you post them.</li>
         <li><strong>Albums.</strong> Album photos are stored on the server <strong>without end-to-end encryption</strong>. They are visible to the chat's members: the group's members, or the two connected people in a one-to-one chat. An album and its photos are deleted 90 days after the album was created.</li>
-        <li><strong>Labels</strong> (such as Family or Friends) stay on your phone only.</li>
+        <li><strong>Labels</strong> (such as Family or Friends) stay on your phone, and in your <a href="#backup">chat backup</a> if you make one.</li>
       </ul>
 
       <h2 id="location">Live location</h2>
@@ -204,6 +217,7 @@
           <tr><td>Cloudflare R2</td><td>Encrypted files and their sizes, profile and group photos, timeline and album photos, and the IP address of phones that upload or download.</td></tr>
           <tr><td>Your UnifiedPush app and its server (e.g. ntfy, ntfy.sh)</td><td>That a wake-up was sent to your phone, and when. Only if you choose it.</td></tr>
           <tr><td>Google Firebase Cloud Messaging</td><td>That a wake-up was sent to your phone, and when. Only in the Google Play and gms builds, and only if you choose Google Play services.</td></tr>
+          <tr><td>The cloud app you keep a chat backup in (e.g. Google Drive, Nextcloud)</td><td>The encrypted backup file, its name and size, and when it changes. Only if you turn on chat backup and keep it there.</td></tr>
           <tr><td>OpenStreetMap (tile.openstreetmap.org)</td><td>Your IP address and the map area, each time your phone shows a location on a map.</td></tr>
           <tr><td>Websites you link to</td><td>Your IP address, when your phone fetches a link preview as you type the link (unless you turn previews off).</td></tr>
         </tbody>
@@ -239,12 +253,12 @@
           <tr><td>Groups: name, photo, members, roles, join and leave times</td><td>While the group exists. When the owner deletes a group, its record is deleted.</td></tr>
           <tr><td>IP addresses</td><td>Used only to limit abuse, such as too many sign-in attempts. Held in the server's memory, never written to its database or logs, and gone when the server restarts.</td></tr>
           <tr><td>Server logs</td><td>Which parts of the server were called (this can include the ID of a profile being looked up) and errors, never message content. Each log has a fixed size cap, and the oldest entries are overwritten.</td></tr>
-          <tr><td>Backups</td><td>The server database is backed up daily, with copies off the server, and each backup is deleted after 7 days. Deleted data can remain in a backup for up to 7 days.</td></tr>
+          <tr><td>Backups of the server (not your chat backup, which we never have)</td><td>The server database is backed up daily, with copies off the server, and each backup is deleted after 7 days. Deleted data can remain in a backup for up to 7 days.</td></tr>
         </tbody>
       </table>
 
       <h2 id="delete">Deleting your account</h2>
-      <p>You can delete your account in the app at <strong>Settings › Account › Delete account</strong>, or ask us by email. <a href="delete-account.html">Delete your account</a> has the steps and exactly what is deleted and what is kept.</p>
+      <p>You can delete your account in the app at <strong>Settings › Account › Delete account</strong>, or ask us by email. <a href="delete-account.html">Delete your account</a> has the steps and exactly what is deleted and what is kept. A chat backup file you made is not deleted with it; delete that file yourself.</p>
 
       <h2 id="security">Security</h2>
       <p>Besides end-to-end encryption, every connection between the app and the server uses TLS. No system is perfectly secure, and we can't promise yours will never be compromised, but the code is open for anyone to check. If you find a security problem, please tell us at <a href="mailto:security@one9x.org">security@one9x.org</a> (see our <a href="https://one9x.org/security-disclosure-policy">security disclosure policy</a>).</p>

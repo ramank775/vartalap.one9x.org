@@ -163,8 +163,22 @@
         <details>
           <summary>What happens when I get a new phone?</summary>
           <div>
-            <p>The new phone starts without your chat history. Chats are stored only on your phone, and this release has no backup or transfer from the old one.</p>
-            <p>Sign in with your phone number and your account, @username and groups come back, without the old messages. An account works on one phone at a time, so signing in on the new phone signs the old one out.</p>
+            <p>Make a chat backup on the old phone first, and your chats come with you. This needs Vartalap 3.3 or later.</p>
+            <ol class="steps">
+              <li>On the old phone, open <strong>Settings › Chats › Chat backup</strong> and tap <strong>Turn on backup</strong>. Choose a password, and keep the file in a cloud app such as Google Drive or Nextcloud. If backup is already on, tap <strong>Back up now</strong>.</li>
+              <li>On the new phone, sign in with the same phone number.</li>
+              <li>Tap <strong>Choose backup file</strong>, pick the file and type its password.</li>
+            </ol>
+            <p>Without a backup, the new phone starts without your old messages. Your account, @username and groups come back either way. An account works on one phone at a time, so signing in on the new phone signs the old one out.</p>
+          </div>
+        </details>
+
+        <details>
+          <summary>Who can open my chat backup?</summary>
+          <div>
+            <p>Only someone with both the file and its password. The file is encrypted on your phone before it's saved, so the cloud app that keeps it can't read your chats, and it never comes to our server.</p>
+            <p>Write the password down somewhere safe. If you forget it, nobody can open the backup or reset the password, not even us.</p>
+            <p>You choose whether photos, videos, voice notes and files are backed up too. Timed messages never are. The <a href="privacy-policy.html#backup">privacy policy</a> lists what a backup holds.</p>
           </div>
         </details>
 
